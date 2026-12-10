@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.13)
 
-project("kuka-external-control-examples")
+project(kuka_external_control_sdk_examples)
 
 # Project dependencies
 list(APPEND CMAKE_PREFIX_PATH "~/.local/lib/cmake")
 
+find_package(ament_cmake QUIET)
 find_package(kuka-external-control-sdk CONFIG REQUIRED)
 find_package(kuka_external_control_sdk_common REQUIRED)
 find_package(kuka-external-control-sdk-iiqka2 CONFIG REQUIRED)
@@ -71,7 +72,8 @@ target_compile_features(multi_rsi_robot_example INTERFACE cxx_std_20 PRIVATE cxx
 target_link_libraries(multi_rsi_robot_example PRIVATE Kroshu::kuka_external_control_sdk_iiqka2_eki_rsi)
 target_include_directories(multi_rsi_robot_example PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}/include>)
 
-# Install package.xml file so this package can be processed by ROS toolings
-# See REP 136 for details
-# Installing this in non-ROS environments won't have any effect, but it won't harm, either.
-install(FILES package.xml DESTINATION share/external_control_sdk)
+if(ament_cmake_FOUND)
+  ament_package()
+else()
+  install(FILES package.xml DESTINATION share/external_control_sdk)
+endif()

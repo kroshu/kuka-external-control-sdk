@@ -10,14 +10,12 @@
   <maintainer email="svastits1@gmail.com">Aron Svastits</maintainer>
   <license>Apache-2.0</license>
 
-  <buildtool_depend>cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
   <depend>kuka_external_control_sdk_common</depend>
   <depend>kuka_external_control_sdk_iiqka</depend>
   <depend>kuka_external_control_sdk_iiqka2</depend>
   <depend>kuka_external_control_sdk_iiqka2_eki_rsi</depend>
-
-  <exec_depend>ament_cmake</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>
