@@ -8,6 +8,7 @@ if(ament_cmake_FOUND)
   find_package(TinyXML2 REQUIRED)
 else()
   find_package(tinyxml2 CONFIG REQUIRED)
+  include(cmake/TinyXML2Compatibility.cmake)
 endif()
 
 add_library(${PROJECT_NAME} STATIC
@@ -59,5 +60,7 @@ else()
     FILE ${PROJECT_NAME}Targets.cmake
     DESTINATION lib/cmake/${PROJECT_NAME}
   )
-  install(FILES cmake/${PROJECT_NAME}Config.cmake DESTINATION lib/cmake/${PROJECT_NAME})
+  install(FILES cmake/${PROJECT_NAME}Config.cmake cmake/TinyXML2Compatibility.cmake
+    DESTINATION lib/cmake/${PROJECT_NAME}
+  )
 endif()
