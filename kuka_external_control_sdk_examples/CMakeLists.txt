@@ -58,7 +58,11 @@ target_include_directories(eki_rsi_example PRIVATE $<BUILD_INTERFACE:${CMAKE_CUR
 # MXA + RSI example
 add_executable(mxa_rsi_example src/mxa_rsi_example.cc)
 target_compile_features(mxa_rsi_example INTERFACE cxx_std_20 PRIVATE cxx_std_20)
-target_link_libraries(mxa_rsi_example PRIVATE Kuka::kuka-external-control-sdk Kuka::kuka-external-control-sdk-common Kuka::kuka-external-control-sdk-iiqka2)
+target_link_libraries(mxa_rsi_example PRIVATE
+  Kuka::kuka-external-control-sdk
+  Kuka::kuka-external-control-sdk-common
+  Kuka::kuka-external-control-sdk-iiqka2
+)
 target_include_directories(mxa_rsi_example PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}/include>)
 
 # Multi RSI example
