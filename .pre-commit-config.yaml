@@ -100,10 +100,10 @@ repos:
       - id: rst-inline-touching-normal
 
   # Spellcheck in comments and docs
-  # Skip KRL files, as they are not recognized as code
+  # Skip KRL files and draw.io diagram sources
   - repo: https://github.com/codespell-project/codespell
     rev: v2.3.0
     hooks:
       - id: codespell
         args: ['--write-changes']
-        exclude: (CHANGELOG\.rst|\.src$|\.dat$)
+        exclude: (CHANGELOG\.rst|\.src$|\.dat$|\.drawio$)

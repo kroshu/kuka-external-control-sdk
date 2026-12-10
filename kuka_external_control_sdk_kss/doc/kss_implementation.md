@@ -41,11 +41,11 @@ In short, monitoring is not yet supported. However, there are methods that are o
 
 All other methods work as described in the generic `IRobot` interface description.
 
-If you wish to look into the implementation, you may want to start with [`robot_interface.h`](../../upstream/kuka_external_control_sdk/kuka_external_control_sdk_iiqka2/include/kuka/external-control-sdk/kss/eki/robot_interface.h).
+For the EKI implementation, see [`robot_interface.h`](../../kuka_external_control_sdk_iiqka2_eki_rsi/include/kuka/external-control-sdk/kss/eki/robot_interface.h). Link `Kroshu::kuka_external_control_sdk_iiqka2_eki_rsi` and construct `kuka::external::control::kss::eki::Robot` directly.
 
 ## Convenience Wrapper Class
 
-To provide a unified class for using all different versions, a wrapper class was created. This class instantiates the appropriate version of the robot interface based on the configuration passed to it and forwards all method calls to the underlying implementation.
+The official SDK wrapper selects mxAutomation or plain RSI from its configuration and forwards method calls to the underlying implementation. EKI is no longer selected by this wrapper.
 
 If you wish to look into the implementation, you may want to start with [`robot.h`](../../upstream/kuka_external_control_sdk/kuka_external_control_sdk_iiqka2/include/kuka/external-control-sdk/kss/robot.h).
 

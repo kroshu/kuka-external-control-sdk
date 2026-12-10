@@ -4,25 +4,41 @@ This repository provides packages and tools for KUKA external control. The repos
 
 The SDK packages are split between this repository and an upstream Git submodule:
 
-- This repository contains `kuka_external_control_sdk_iiqka` for iiQKA (OS1) and `kuka_external_control_sdk_kss` for KSS.
+- This repository contains `kuka_external_control_sdk_iiqka` for iiQKA (OS1), `kuka_external_control_sdk_kss` for KSS, and `kuka_external_control_sdk_iiqka2_eki_rsi` for the community EKI wrapper.
 - The `upstream/kuka_external_control_sdk` submodule, from the [kuka-ros/kuka_external_control_sdk repository](https://github.com/kuka-ros/kuka_external_control_sdk), contains `kuka_external_control_sdk_common` and `kuka_external_control_sdk_iiqka2` for iiQKA.OS2.
 
-After cloning, initialize the submodule with `git submodule update --init --recursive` to check out all SDK packages and documentation.
+After cloning, initialize the submodule with `git submodule update --init --recursive` if you are not supplying the official SDK separately.
 
 GitHub CI | SonarCloud
 ------------ | --------------
 [![Build Status](https://github.com/kroshu/kuka-external-control-sdk/actions/workflows/industrial_ci.yml/badge.svg)](https://github.com/kroshu/kuka-external-control-sdk/actions/workflows/industrial_ci.yml) | [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=kroshu_kuka-external-control-sdk&metric=alert_status)](https://sonarcloud.io/dashboard?id=kroshu_kuka-external-control-sdk)
 
 
-The iiQKA.OS2 SDK implementation is maintained in the upstream submodule. For setup instructions, see its documentation linked below.
+The base iiQKA.OS2 RSI/mxAutomation SDK is maintained upstream; the community EKI wrapper links against its installed CMake targets. When using a separate checkout or installation of the official SDK, leave the SDK submodule uninitialized or exclude it from ROS workspace discovery to avoid duplicate packages.
 
 ## Select Your Setup Guide
 
 Choose the setup guide for your controller:
 
 - [External Control Setup for iiQKA (OS1)](kuka_external_control_sdk_iiqka/doc/iiqka_setup.md)
-- [External Control Setup for iiQKA.OS2](https://github.com/kuka-ros/kuka_external_control_sdk/blob/master/kuka_external_control_sdk_common/doc/iiqka_os2_setup.md)
+- [RSI and mxAutomation Setup for iiQKA.OS2](https://github.com/kuka-ros/kuka_external_control_sdk/blob/master/kuka_external_control_sdk_common/doc/iiqka_os2_setup.md)
+- [Community EKI Setup for iiQKA.OS2](kuka_external_control_sdk_iiqka2_eki_rsi/doc/iiqka_os2_eki_setup.md)
 - [External Control Setup for KSS](kuka_external_control_sdk_kss/doc/kss_setup.md)
+
+## Using the community EKI SDK
+
+Declare a dependency on `kuka_external_control_sdk_iiqka2_eki_rsi` and link the exported CMake target:
+
+```cmake
+find_package(kuka_external_control_sdk_iiqka2_eki_rsi REQUIRED)
+target_link_libraries(my_target PRIVATE Kroshu::kuka_external_control_sdk_iiqka2_eki_rsi)
+```
+
+The EKI headers retain their `kuka/external-control-sdk/kss/eki/` include paths. Construct `kuka::external::control::kss::eki::Robot` directly with a `kuka::external::control::kss::Configuration`. Do not request the legacy `EKI_RSI` selection from the KUKA `Robot` factory, which now rejects it.
+
+Use a clean install prefix when upgrading from an SDK that bundled EKI so the old EKI headers do not remain on the include path.
+
+The legacy `eki_rsi_example` and `multi_rsi_robot_example` link the community EKI target without changing their KSS example configuration. Use the setup and controller files for your actual controller OS.
 
 ## Overview
 
