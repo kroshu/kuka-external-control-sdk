@@ -39,5 +39,8 @@ jobs:
     - name: Run iiQKA.OS2 tests
       run: ./build/iiqka-os2/test_iiqka2_message_builder && ./build/iiqka-os2/test_eki_client_parsing
 
+    - name: Build and test community EKI SDK
+      run: cmake -DBUILD_TESTING=ON -S kuka_external_control_sdk_iiqka2_eki_rsi -B build/eki -DCMAKE_INSTALL_PREFIX="$HOME/.local" -DCMAKE_PREFIX_PATH="$HOME/.local" && cmake --build build/eki --parallel && ctest --test-dir build/eki --output-on-failure && cmake --install build/eki
+
     - name: Build examples
       run: cmake -S kuka_external_control_sdk_examples -B build/examples -DCMAKE_PREFIX_PATH="$HOME/.local" && cmake --build build/examples --parallel
